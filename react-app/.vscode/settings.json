@@ -1,0 +1,8 @@
+{
+    "appService.zipIgnorePattern": [
+        "node_modules{,/**}",
+        ".vscode{,/**}"
+    ],
+    "appService.defaultWebAppToDeploy": "/subscriptions/bf9883a3-f559-4ef0-a18c-41109ffee863/resourceGroups/anurag-container-app/providers/Microsoft.Web/sites/fin-portal",
+    "appService.deploySubpath": "fin-portal/dist"
+}

@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: storage-service
+  cloud:
+    azure:
+      storage:
+        blob:
+          endpoint: ${AZURE_STORAGE_ENDPOINT:https://mystorageaccount.blob.core.windows.net}
+          account-name: ${AZURE_STORAGE_ACCOUNT_NAME:mystorageaccount}
+          account-key: ${AZURE_STORAGE_ACCOUNT_KEY:your-account-key}
+  datasource:
+    url: ${AZURE_SQL_URL:jdbc:sqlserver://my-server.database.windows.net:1433;database=my-db;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;}
+    username: ${AZURE_SQL_USER:myadmin}
+    password: ${AZURE_SQL_PASSWORD:your-password}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+
+server:
+  port: 8081
+
+azure:
+  storage:
+    container-name: ${BLOB_CONTAINER_NAME:mycontainer}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true

@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+azure:
+  entra:
+    tenant-id: "9f4629d4-e1c0-4ffe-9a7e-d4a0c9872d0c" # Same as your React app
+    client-id: "2e862d89-9d1d-4bd6-8aa1-673605378011" # From the Fin-API app registration and also we need client secret which comes using azure vault
+
+    tenant-domain: "anuragmishraab28gmail.onmicrosoft.com" # Find this on your Entra ID Overview page
+
+  # Add this right below your entra config
+  servicebus:
+    # OLD WAY: Hardcoded connection-string
+    # connection-string: "Endpoint=sb://fin-event-bus-YOURS.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=YOUR_KEY"
+    queue-name: "registration-notifications"
+
+  keyvault:
+    url: "https://fin-key-vault-anurag.vault.azure.net/"
