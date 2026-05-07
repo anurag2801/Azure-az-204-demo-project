@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: storage-service
+            # Hardcoded URL since we aren't using Eureka
+            uri: http://localhost:8082
+            predicates:
+              - Path=/storage/**
+            # Note: The syntax for filters is slightly different in Gateway MVC
+            filters:
+              - RewritePath=/storage/(?<segment>.*), /$\{segment}
+          - id: fin-api
+            # Hardcoded URL since we aren't using Eureka
+            uri: http://localhost:8083
+            predicates:
+              - Path=/api/**
+            filters:
+              - RewritePath=/api/(?<segment>.*), /api/$\{segment}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Using your correct tenant ID
+          jwk-set-uri: https://login.microsoftonline.com/9f4629d4-e1c0-4ffe-9a7e-d4a0c9872d0c/discovery/v2.0/keys
+
+server:
+  port: 8081
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.security.oauth2: TRACE
+    com.example.apigateway: DEBUG
